@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Опрос жителей города</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; line-height: 1.6; }
+        .quiz-container { background: #eef5fc; padding: 20px; border-radius: 8px; max-width: 500px; }
+        button { background: #0066cc; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        button:hover { background: #004c99; }
+        input[type="text"], select { width: 100%; padding: 8px; margin: 8px 0 15px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    </style>
+    <script>
+        function runDistrictQuiz() {
+            // Скрипт получает данные из полей ввода (Интерактивный диалог)
+            let name = document.getElementById("visitorName").value;
+            let district = document.getElementById("districtSelect").value;
+            
+            if (!name) {
+                alert("Пожалуйста, введите ваше имя для начала диалога!");
+                return;
+            }
+
+            // Логика ветвления сценария на JavaScript
+            let message = "Приветствуем вас, " + name + "!\n\n";
+            
+            if (district === "central") {
+                message += "Центральный район действительно очень красивый, Кировка — отличное место для прогулок!";
+            } else if (district === "traktor") {
+                message += "Отличный выбор! Тракторозаводский район — это гордость Танкограда и великая история.";
+            } else if (district === "lenin") {
+                message += "Ленинский район славится заводом ЧТПЗ и прекрасными видами на озеро Смолино!";
+            } else {
+                message += "Замечательно! Каждый район Челябинска по-своему уникален и важен для города.";
+            }
+
+            // Вывод результата диалога пользователю
+            alert(message);
+        }
+    </script>
+</head>
+<body>
+    <h1>Интерактивный интерактивный опрос</h1>
+    <p>Заполните форму, чтобы запустить скрипт анализа предпочтений:</p>
+
+    <div class="quiz-container">
+        <label for="visitorName"><strong>Введите ваше имя:</strong></label>
+        <input type="text" id="visitorName" placeholder="Например, Иван">
+
+        <label for="districtSelect"><strong>Какой район Челябинска вы считаете самым комфортным?</strong></label>
+        <select id="districtSelect">
+            <option value="central">Центральный район</option>
+            <option value="kalinin">Калининский район</option>
+            <option value="kurchatov">Курчатовский район</option>
+            <option value="lenin">Ленинский район</option>
+            <option value="traktor">Тракторозаводский район</option>
+        </select>
+
+        <button onclick="runDistrictQuiz()">Отправить данные скрипту</button>
+    </div>
+
+    <br>
+    <p>Автор интерактивной страницы: Суханова Софья.</p>
+    <hr>
+    <p><a href="index.html">← Вернуться на Главную страницу</a></p>
+</body>
+</html>
